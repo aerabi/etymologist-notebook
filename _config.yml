@@ -1,0 +1,16 @@
+title: The Etymologist's Notebook
+description: Six words a day across Germanic, Romance and Iranian languages.
+url: https://aerabi.github.io
+baseurl: /etymologist-notebook
+lang: en
+timezone: Europe/Berlin
+permalink: /:year/:month/:day/:title/
+markdown: kramdown
+plugins:
+  - jekyll-feed
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
