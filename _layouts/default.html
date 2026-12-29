@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  {% feed_meta %}
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="{{ '/' | relative_url }}"><span aria-hidden="true" class="mark">𐎼</span><span>{{ site.title }}</span></a>
+      <nav aria-label="Main"><a href="{{ '/' | relative_url }}">Archive</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a><a href="https://github.com/aerabi/etymologist-notebook">GitHub</a></nav>
+    </div>
+  </header>
+  <main class="shell">{{ content }}</main>
+  <footer class="shell footer">An AI-generated language-learning notebook. Sources are linked, but errors are possible. <a href="https://github.com/aerabi/etymologist-notebook/issues">Suggest a correction.</a></footer>
+</body>
+</html>
