@@ -1,0 +1,46 @@
+---
+layout: default
+title: Archive
+---
+<section class="hero">
+  <p class="eyebrow">Germanic · Romance · Iranian</p>
+  <h1>Every word has a history.</h1>
+  <p>Six words a day, from modern European languages to ancient Iranian scripts.</p>
+  <div class="languages" aria-label="Languages covered"><span>Deutsch</span><span>Nederlands</span><span>Italiano</span><span>Español</span><span lang="fa" dir="rtl">فارسی</span><span>Middle Persian</span></div>
+</section>
+<section class="archive">
+  <div class="archive-header">
+    <h2>Daily lessons</h2>
+    <label class="search"><span>Search the archive</span><input id="search" type="search" placeholder="Search words, roots or scripts…" autocomplete="off"></label>
+  </div>
+  <div id="entries">
+  {% for post in site.posts %}
+    <article class="archive-entry" data-search="{{ post.title | append: ' ' | append: post.content | strip_html | strip_newlines | escape }}">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b %Y" }}</time>
+      <div><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p>{{ post.description | default: post.excerpt | strip_html | truncate: 220 }}</p></div>
+      <a class="read" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}">Read →</a>
+    </article>
+  {% endfor %}
+  </div>
+  <p id="empty" hidden>No matching lessons.</p>
+  <p id="count" aria-live="polite"></p>
+</section>
+<script>
+  const search = document.getElementById('search');
+  const entries = Array.from(document.querySelectorAll('.archive-entry'));
+  const empty = document.getElementById('empty');
+  const count = document.getElementById('count');
+  function filter() {
+    const query = search.value.trim().normalize('NFC').toLocaleLowerCase();
+    let visible = 0;
+    for (const entry of entries) {
+      const match = entry.dataset.search.normalize('NFC').toLocaleLowerCase().includes(query);
+      entry.hidden = !match;
+      if (match) visible++;
+    }
+    empty.hidden = visible !== 0;
+    count.textContent = query ? visible + ' matching lesson' + (visible === 1 ? '' : 's') : '';
+  }
+  search.addEventListener('input', filter);
+  filter();
+</script>
